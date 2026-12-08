@@ -13,7 +13,7 @@ AM=A[::-1]
 DR=((0,1),(2,3),(0,1,2,3))
 E=StopIteration
 p=[0]*3;s=[0];Q=[0];V=[];T={};ND=[0]
-LIM=8000;MT=10**5
+LIM=16000;MT=10**5
 def dfs(sq,kg,oc,th,tk,pa,ms):
  cr=7-7*s[0];an=0
  for d in DR[2 if kg else s[0]]:
