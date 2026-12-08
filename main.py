@@ -12,7 +12,7 @@ B=[ord(c)+90 for c in 'EKNHKQNHKQTNQWTNNTWQNTQKHNQKHNKE']
 AM=A[::-1]
 DR=((0,1),(2,3),(0,1,2,3))
 E=StopIteration
-p=[0]*3;s=[0];Q=[0];U=[];T={};ND=[0]
+p=[0]*3;s=[0];Q=[0];V=[];T={};ND=[0]
 LIM=8000;MT=10**5
 def dfs(sq,kg,oc,th,tk,pa,ms):
  cr=7-7*s[0];an=0
@@ -48,7 +48,7 @@ def ev():
  return y if s[0]==0 else -y
 def make(m):
  pa,c,cr=m;f=pa[0];t=pa[-1]
- U.append(p[:]+[s[0],Q[0]])
+ V.append(p[:]+[s[0],Q[0]])
  wk=p[2]>>f&1
  p[s[0]]^=1<<f|1<<t
  p[1-s[0]]&=~c;p[2]&=~c
@@ -56,7 +56,7 @@ def make(m):
  Q[0]=0 if c else Q[0]+1
  s[0]=1-s[0]
 def unmake():
- p[0],p[1],p[2],s[0],Q[0]=U.pop()
+ p[0],p[1],p[2],s[0],Q[0]=V.pop()
 def aj(z,pl):return z-pl if z>90000 else z+pl if z<-90000 else z
 def sr(d,a,b,pl):
  ND[0]+=1
@@ -102,7 +102,7 @@ def parse(pos):
  for ch in f[0]:
   if ch!='.':p[0 if ch in 'bB' else 1]|=m;p[2]|=m*(ch<'a')
   m<<=1
- s[0]=f[1]=='w';Q[0]=int(f[2]);U.clear()
+ s[0]=f[1]=='w';Q[0]=int(f[2]);V.clear()
 def choose(g):
  parse(g['position'])
  lg=g['legal_moves'];ms=gen()
